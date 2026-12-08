@@ -1,3 +1,0 @@
-#ifndef TIMESTAMP
-#define TIMESTAMP 1588267489
-#endif
