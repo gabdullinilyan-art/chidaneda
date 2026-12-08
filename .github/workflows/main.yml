@@ -1,4 +1,3 @@
-
 name: Unpack ZIP
 
 on:
@@ -10,18 +9,20 @@ permissions:
 jobs:
   unpack:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
 
-      - name: Unpack archive
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract ZIP into main
         run: |
-          mkdir -p extracted
-          unzip -o SilentAim_merged_full_optimized.zip -d extracted
+          unzip -o SilentAim_merged_full_optimized.zip -d .
+          rm SilentAim_merged_full_optimized.zip
 
       - name: Commit extracted files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add extracted
-          git commit -m "Extract optimized SilentAim archive" || echo "Nothing to commit"
+          git add -A
+          git commit -m "Extract files into main" || echo "Nothing to commit"
           git push
